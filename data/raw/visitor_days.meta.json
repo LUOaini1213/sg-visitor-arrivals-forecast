@@ -1,0 +1,16 @@
+{
+  "datasetId": "d_f1fa8e1ffdda0912360f820af84c2b9e",
+  "createdAt": "2024-10-24T15:16:45+08:00",
+  "name": "Number Of Visitor Days, (At End Of Period), Monthly",
+  "collectionIds": [],
+  "description": "Source: SINGAPORE TOURISM BOARD\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M550281",
+  "format": "CSV",
+  "lastUpdatedAt": "2026-11-13T20:00:27+08:00",
+  "managedBy": "Singapore Department of Statistics",
+  "coverageStart": "2008-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-09-01T08:00:00+08:00",
+  "contactEmails": [
+    "feedback@data.gov.sg"
+  ],
+  "datasetSize": 4505
+}

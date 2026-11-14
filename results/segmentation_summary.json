@@ -1,0 +1,180 @@
+{
+  "n_markets": 29,
+  "min_2019_arrivals": 50000,
+  "profile_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "k": 3,
+  "silhouette_by_k": {
+    "2": 0.2156,
+    "3": 0.2727,
+    "4": 0.2665,
+    "5": 0.2445,
+    "6": 0.2382
+  },
+  "leave_one_year_out_ari": [
+    0.8788,
+    0.7929,
+    0.8788,
+    1.0,
+    1.0
+  ],
+  "clusters": {
+    "1": {
+      "markets": [
+        "Brunei Darussalam",
+        "Indonesia",
+        "Malaysia",
+        "Myanmar",
+        "Philippines",
+        "Thailand",
+        "Vietnam",
+        "Bangladesh",
+        "India",
+        "Sri Lanka",
+        "USA",
+        "Australia",
+        "New Zealand"
+      ],
+      "peak_months": [
+        12,
+        7
+      ],
+      "trough_months": [
+        2,
+        1
+      ],
+      "centre": [
+        0.919,
+        0.853,
+        0.958,
+        1.103,
+        1.006,
+        1.053,
+        1.106,
+        0.95,
+        0.951,
+        0.979,
+        0.961,
+        1.16
+      ],
+      "median_recovery_pct": 82.48
+    },
+    "2": {
+      "markets": [
+        "China",
+        "Hong Kong SAR",
+        "Taiwan",
+        "Japan",
+        "South Korea",
+        "United Arab Emirates",
+        "France",
+        "Italy",
+        "Netherlands",
+        "Spain"
+      ],
+      "peak_months": [
+        8,
+        7
+      ],
+      "trough_months": [
+        6,
+        5
+      ],
+      "centre": [
+        0.943,
+        1.07,
+        0.966,
+        0.952,
+        0.803,
+        0.8,
+        1.248,
+        1.607,
+        0.935,
+        0.887,
+        0.912,
+        0.877
+      ],
+      "median_recovery_pct": 91.19
+    },
+    "3": {
+      "markets": [
+        "Canada",
+        "Germany",
+        "Russian Federation",
+        "Sweden",
+        "Switzerland",
+        "United Kingdom"
+      ],
+      "peak_months": [
+        1,
+        2
+      ],
+      "trough_months": [
+        6,
+        5
+      ],
+      "centre": [
+        1.402,
+        1.325,
+        1.242,
+        1.0,
+        0.706,
+        0.617,
+        0.881,
+        0.849,
+        0.779,
+        0.945,
+        1.08,
+        1.174
+      ],
+      "median_recovery_pct": 91.13
+    }
+  },
+  "recovery_total_pct": 87.3,
+  "recovery_window": [
+    "2025-10",
+    "2026-09"
+  ],
+  "n_markets_above_2019": 9,
+  "low_months": [
+    3,
+    9,
+    10,
+    11
+  ],
+  "low_months_recent_2024_2025": [
+    3,
+    9,
+    10,
+    11
+  ],
+  "low_month_index": {
+    "1": 1.0274,
+    "2": 1.0365,
+    "3": 0.9436,
+    "4": 0.9861,
+    "5": 0.9818,
+    "6": 1.0396,
+    "7": 1.1399,
+    "8": 1.1321,
+    "9": 0.9062,
+    "10": 0.9079,
+    "11": 0.8909,
+    "12": 1.0079
+  },
+  "stb_table_coverage_of_total_vd_pct": 89.25,
+  "estimate_check": {
+    "first_month": "2024-10",
+    "last_month": "2026-09",
+    "est_over_published_mean": 1.0673,
+    "est_over_published_min": 1.0112,
+    "est_over_published_max": 1.1393,
+    "est_over_published_low_months": 1.0619,
+    "est_over_published_other_months": 1.0703
+  }
+}

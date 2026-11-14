@@ -1,0 +1,16 @@
+{
+  "datasetId": "d_f8e030e3a0fabf9cf51ee944fe70b9d1",
+  "createdAt": "2024-10-22T15:57:52+08:00",
+  "name": "International Visitor Arrivals By Length Of Stay, Monthly",
+  "collectionIds": [],
+  "description": "Source: SINGAPORE TOURISM BOARD\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M550071",
+  "format": "CSV",
+  "lastUpdatedAt": "2026-11-09T21:01:11+08:00",
+  "managedBy": "Singapore Department of Statistics",
+  "coverageStart": "2008-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-09-01T08:00:00+08:00",
+  "contactEmails": [
+    "feedback@data.gov.sg"
+  ],
+  "datasetSize": 31055
+}

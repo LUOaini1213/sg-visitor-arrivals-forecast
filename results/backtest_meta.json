@@ -1,0 +1,34 @@
+{
+  "data_fingerprint": "bc53e4a85b0fea67e5cbbcd0d5f4fb5680a3d318e06f6a4b7babb6b14036c90c",
+  "series": [
+    "Total",
+    "China",
+    "Indonesia",
+    "India",
+    "Malaysia",
+    "Australia",
+    "Japan",
+    "Philippines",
+    "USA",
+    "South Korea",
+    "United Kingdom",
+    "Vietnam",
+    "Thailand",
+    "Hong Kong SAR",
+    "Taiwan",
+    "Germany"
+  ],
+  "first_month": "2008-01",
+  "last_month": "2026-09",
+  "n_rows": 317952,
+  "n_failed_fits": 0,
+  "asis_origins": [
+    "2012-12",
+    "2026-08"
+  ],
+  "mask_origins": [
+    "2023-03",
+    "2026-08"
+  ],
+  "runtime_minutes": 6.8
+}

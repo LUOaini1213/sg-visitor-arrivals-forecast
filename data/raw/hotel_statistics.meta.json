@@ -1,0 +1,16 @@
+{
+  "datasetId": "d_8e62605f0c1c948702b6ea0fe45242d3",
+  "createdAt": "2024-10-22T16:55:28+08:00",
+  "name": "Hotel Statistics, Monthly",
+  "collectionIds": [],
+  "description": "Source: SINGAPORE TOURISM BOARD\r\n\r\nFootnotes: Figures refer to gazetted hotels.  Gazetted hotels refer to licensed hotels that are specified in the relevant Singapore Tourism (Cess Collection) Act subsidiary legislation as tourism event establishments.\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M550081",
+  "format": "CSV",
+  "lastUpdatedAt": "2026-11-10T20:00:39+08:00",
+  "managedBy": "Singapore Department of Statistics",
+  "coverageStart": "2008-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-09-01T08:00:00+08:00",
+  "contactEmails": [
+    "feedback@data.gov.sg"
+  ],
+  "datasetSize": 22472
+}

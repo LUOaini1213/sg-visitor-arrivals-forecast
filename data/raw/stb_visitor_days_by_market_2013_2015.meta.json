@@ -1,0 +1,14 @@
+{
+  "datasetId": "d_476b58e529d631639e4f055fe444de55",
+  "createdAt": "2016-07-05T06:19:44+08:00",
+  "name": "Summary Of Characteristics Of IVA From Selected Markets-Visitor Days, Monthly",
+  "collectionIds": [
+    "1620"
+  ],
+  "format": "CSV",
+  "lastUpdatedAt": "2024-06-06T14:33:57+08:00",
+  "managedBy": "Singapore Tourism Board",
+  "coverageStart": "2013-01-01T08:00:00+08:00",
+  "coverageEnd": "2015-12-31T08:00:00+08:00",
+  "datasetSize": 25236
+}

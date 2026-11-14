@@ -1,0 +1,20 @@
+{
+  "artifact": "lgbm_full_202609",
+  "model": "lgbm_full",
+  "trained_cutoff": "2026-09",
+  "data_last_month": "2026-09",
+  "data_fingerprint_changed": false,
+  "data_drift": {
+    "tail_dev0": 0.0,
+    "tail_trend3": 0.0,
+    "tail_trend12": 0.0,
+    "tail_fx_yoy": 0.0,
+    "tail_max": 0.0,
+    "alarm": false
+  },
+  "performance": {
+    "months_live": 0,
+    "note": "no published month after the training cutoff"
+  },
+  "recommendation": "no action"
+}

@@ -1,0 +1,39 @@
+{
+  "artifact": "lgbm_full_202609",
+  "model": "lgbm_full",
+  "cutoff": "2026-09",
+  "strategy": "mask",
+  "n_train_rows": 33024,
+  "last_train_target": "2026-09",
+  "features": [
+    "series_code",
+    "h",
+    "month_target",
+    "dev0",
+    "dev1",
+    "trend3",
+    "trend12",
+    "seas_target",
+    "cny_target",
+    "eid_target",
+    "diwali_target",
+    "easter_target",
+    "cny_origin",
+    "eid_origin",
+    "diwali_origin",
+    "easter_origin",
+    "fx_yoy",
+    "fx_3m",
+    "air_yoy",
+    "pax_yoy"
+  ],
+  "versions": {
+    "python": "3.11.5",
+    "numpy": "1.24.3",
+    "pandas": "2.0.3",
+    "lightgbm": "4.7.0",
+    "statsmodels": "0.14.0"
+  },
+  "data_fingerprint": "bc53e4a85b0fea67e5cbbcd0d5f4fb5680a3d318e06f6a4b7babb6b14036c90c",
+  "demo_artifact": "demo_frozen_202509"
+}

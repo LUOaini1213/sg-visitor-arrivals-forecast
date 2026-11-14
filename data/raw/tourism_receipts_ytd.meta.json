@@ -1,0 +1,16 @@
+{
+  "datasetId": "d_248d4c6574b5ac87cd31851ed3f697d6",
+  "createdAt": "2024-10-22T17:17:39+08:00",
+  "name": "Tourism Receipts By Major Components (Year-To-Date), Quarterly",
+  "collectionIds": [],
+  "description": "Source: SINGAPORE TOURISM BOARD\r\n\r\nFootnotes: Data are year-to-date figures, i.e., refer to the period from the first day of the calendar year up to the current date.  STB has reviewed the methodology for data collection and computation of tourism receipts so as to better capture tourism performance.  Tourism Receipts from 2016  have been updated based on the revised methodology.  Comparison of data before and after 2016 is not recommended.\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M550371",
+  "format": "CSV",
+  "lastUpdatedAt": "2026-11-10T21:01:18+08:00",
+  "managedBy": "Singapore Department of Statistics",
+  "coverageStart": "2008-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-06-30T08:00:00+08:00",
+  "contactEmails": [
+    "feedback@data.gov.sg"
+  ],
+  "datasetSize": 3885
+}

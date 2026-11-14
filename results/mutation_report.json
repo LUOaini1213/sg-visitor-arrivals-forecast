@@ -1,0 +1,89 @@
+{
+ "total": 8,
+ "caught": 8,
+ "n_tests_baseline": 60,
+ "mutants": [
+  {
+   "id": "leak_feature_next_month",
+   "file": "sva/features.py",
+   "what": "a lag feature reads next month's value instead of last month's",
+   "leak": true,
+   "killed": true,
+   "first_failure": "FAILED tests/test_leakage.py::test_feature_rows_do_not_change_when_the_future_changes",
+   "seconds": 7.3,
+   "restored": true
+  },
+  {
+   "id": "leak_training_future_targets",
+   "file": "sva/backtest.py",
+   "what": "LightGBM training rows filtered on origin, so targets after the forecast origin get in",
+   "leak": true,
+   "killed": true,
+   "first_failure": "FAILED tests/test_leakage.py::test_forecasts_at_an_origin_do_not_change_when_the_future_changes[asis]",
+   "seconds": 13.4,
+   "restored": true
+  },
+  {
+   "id": "leak_calibration_future_errors",
+   "file": "sva/evaluation.py",
+   "what": "interval radius computed from all errors, including ones not yet published",
+   "leak": true,
+   "killed": true,
+   "first_failure": "FAILED tests/test_leakage.py::test_interval_radius_uses_only_errors_published_at_the_origin",
+   "seconds": 22.7,
+   "restored": true
+  },
+  {
+   "id": "covid_mask_one_month_short",
+   "file": "sva/features.py",
+   "what": "COVID mask ends a month early",
+   "leak": false,
+   "killed": true,
+   "first_failure": "FAILED tests/test_models.py::test_apply_mask_blanks_exactly_the_covid_months",
+   "seconds": 4.2,
+   "restored": true
+  },
+  {
+   "id": "conformal_no_finite_sample_correction",
+   "file": "sva/metrics.py",
+   "what": "conformal quantile without the (n+1) correction",
+   "leak": false,
+   "killed": true,
+   "first_failure": "FAILED tests/test_metrics.py::test_conformal_quantile_hand - assert 0.4 == 0.5",
+   "seconds": 4.5,
+   "restored": true
+  },
+  {
+   "id": "mase_scale_lag1",
+   "file": "sva/metrics.py",
+   "what": "MASE denominator uses the naive (lag-1) error instead of the seasonal-naive one",
+   "leak": false,
+   "killed": true,
+   "first_failure": "FAILED tests/test_metrics.py::test_mase_hand - assert 2.0 == 2.5 \u00b1 2.5e-06",
+   "seconds": 4.9,
+   "restored": true
+  },
+  {
+   "id": "monitor_threshold_two_sigma",
+   "file": "sva/monitor.py",
+   "what": "performance-monitor threshold at mean + 2 sd instead of mean + 3 sd",
+   "leak": false,
+   "killed": true,
+   "first_failure": "FAILED tests/test_evaluation_monitor.py::test_performance_threshold_hand - as...",
+   "seconds": 25.8,
+   "restored": true
+  },
+  {
+   "id": "pre_window_scores_covid_targets",
+   "file": "sva/evaluation.py",
+   "what": "pre-COVID evaluation window lets in forecasts whose target is a closed-border month",
+   "leak": false,
+   "killed": true,
+   "first_failure": "FAILED tests/test_evaluation_monitor.py::test_windows_exclude_forecasts_into_and_out_of_covid",
+   "seconds": 25.5,
+   "restored": true
+  }
+ ],
+ "restored_clean": true,
+ "note": "run on a temporary copy; test_readme_numbers.py excluded from mutant runs"
+}

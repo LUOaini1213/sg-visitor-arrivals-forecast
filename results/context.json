@@ -1,0 +1,26 @@
+{
+  "last12_window": [
+    "2025-10",
+    "2026-09"
+  ],
+  "arrivals_2019": 19116016.0,
+  "arrivals_last12": 16689089.0,
+  "visitor_days_2019": 64096776.0,
+  "visitor_days_last12": 56891789.0,
+  "avg_los_2019": 3.3561443956682457,
+  "avg_los_last12": 3.409204147532678,
+  "hotel_occupancy_2019": 86.925,
+  "hotel_occupancy_last12": 82.45833333333333,
+  "avg_room_rate_2019": 220.64999999999998,
+  "avg_room_rate_last12": 276.99999999999994,
+  "receipts_2019_sgd_m": 27689.0,
+  "receipts_last4q_sgd_m": 32704.0,
+  "receipts_last4q_window": [
+    "2025-07",
+    "2026-06"
+  ],
+  "receipts_per_visitor_day_2019_sgd": 431.98740604363627,
+  "receipts_per_visitor_day_last4q_sgd": 566.6926498989478,
+  "corr_yoy_visitor_days_vs_gross_lettings_2009_2019": 0.7771771866032533,
+  "corr_yoy_arrivals_vs_gross_lettings_2009_2019": 0.7469954194274143
+}

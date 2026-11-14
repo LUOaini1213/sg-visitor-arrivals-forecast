@@ -1,0 +1,56 @@
+{
+  "artifact": "demo_frozen_202509",
+  "model": "lgbm_full",
+  "trained_cutoff": "2025-09",
+  "data_last_month": "2026-09",
+  "data_fingerprint_changed": false,
+  "data_drift": {
+    "tail_dev0": 0.0,
+    "tail_trend3": 0.0,
+    "tail_trend12": 0.0,
+    "tail_fx_yoy": 0.0,
+    "tail_max": 0.0,
+    "alarm": false
+  },
+  "performance": {
+    "threshold": 0.1641,
+    "months_live": 12,
+    "metric_by_month": {
+      "2025-10": 0.0625,
+      "2025-11": 0.0564,
+      "2025-12": 0.0833,
+      "2026-01": 0.0859,
+      "2026-02": 0.1237,
+      "2026-03": 0.0857,
+      "2026-04": 0.1113,
+      "2026-05": 0.1056,
+      "2026-06": 0.1104,
+      "2026-07": 0.077,
+      "2026-08": 0.052,
+      "2026-09": 0.0642
+    },
+    "latest_roll": 0.0644,
+    "alarm_months": []
+  },
+  "recommendation": "no action",
+  "frozen_vs_monthly_retrain": {
+    "months": [
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "frozen_mean_abs_log_err": 0.08483,
+    "retrained_mean_abs_log_err": 0.08652,
+    "months_frozen_better": 10,
+    "n_months": 12
+  }
+}

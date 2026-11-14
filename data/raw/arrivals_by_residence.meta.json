@@ -1,0 +1,16 @@
+{
+  "datasetId": "d_d1c33009b674dcf70b8e8c790b793f28",
+  "createdAt": "2025-08-10T20:00:55+08:00",
+  "name": "International Visitor Arrivals By Place Of Residence, Monthly",
+  "collectionIds": [],
+  "description": "Source: SINGAPORE TOURISM BOARD\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M550001",
+  "format": "CSV",
+  "lastUpdatedAt": "2026-11-10T22:01:05+08:00",
+  "managedBy": "Singapore Department of Statistics",
+  "coverageStart": "2008-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-09-01T08:00:00+08:00",
+  "contactEmails": [
+    "feedback@data.gov.sg"
+  ],
+  "datasetSize": 104577
+}

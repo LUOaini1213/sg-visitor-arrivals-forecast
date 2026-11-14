@@ -1,0 +1,16 @@
+{
+  "datasetId": "d_98e2567a033e812081b78aabe250fc13",
+  "createdAt": "2024-10-22T15:14:25+08:00",
+  "name": "Civil Aircraft Arrivals And Departures, Passengers, Air Cargo Tonnage And Mail - Changi Airport, Monthly",
+  "collectionIds": [],
+  "description": "Source: CIVIL AVIATION AUTHORITY OF SINGAPORE\r\n\r\nFootnotes: Data from January 1989 refers to Changi Airport only.  Data covers all aircraft services.  Please refer to the Sustainable Development Goals (SDG) Global Metadata (https://unstats.un.org/sdgs/metadata) for more information on SDG 9.1.2.\r\n\r\nAdapted from: https://tablebuilder.singstat.gov.sg/table/TS/M650031",
+  "format": "CSV",
+  "lastUpdatedAt": "2026-11-08T22:01:03+08:00",
+  "managedBy": "Singapore Department of Statistics",
+  "coverageStart": "1980-01-01T08:00:00+08:00",
+  "coverageEnd": "2026-09-01T08:00:00+08:00",
+  "contactEmails": [
+    "feedback@data.gov.sg"
+  ],
+  "datasetSize": 61833
+}

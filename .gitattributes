@@ -1,0 +1,4 @@
+data/raw/** -text
+models/** -text
+*.png binary
+*.gz binary
