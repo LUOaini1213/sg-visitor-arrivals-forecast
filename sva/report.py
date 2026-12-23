@@ -123,7 +123,21 @@ def build_headline() -> dict:
                                     else "the interval includes zero")
         H[f"{key}_win_best_ml"] = f1(c["win_rate_vs_snaive_pct"][c["best_ml"]])
         H[f"{key}_win_best_baseline"] = f1(c["win_rate_vs_snaive_pct"][c["best_baseline"]])
+        bm = c["bootstrap_mase_ml_minus_baseline"]
+        H[f"{key}_mase_diff"] = f"{bm['mean_diff_mase']:+.3f}"
+        H[f"{key}_mase_lo"], H[f"{key}_mase_hi"] = f"{bm['ci95_lo']:+.3f}", f"{bm['ci95_hi']:+.3f}"
+        H[f"{key}_mase_verdict"] = ("the interval excludes zero" if bm["ci95_lo"] * bm["ci95_hi"] > 0
+                                    else "the interval includes zero")
     H["champion"], H["champion_id"] = MODEL_LABEL[champ], champ
+    sens = pd.read_csv(R / "selection_sensitivity.csv").set_index("first_origin")
+    order = [m for m in ORDER if m in ("snaive", "level_seasonal", "ets", "sarima") or m.startswith("lgbm")]
+    H["table_sensitivity"] = md_table(
+        ["origins from"] + [MODEL_LABEL[m] for m in order] + ["lowest MASE"],
+        [[o] + [f2(r[m]) for m in order] + [MODEL_LABEL[r.idxmin()]] for o, r in sens.iterrows()])
+    H["sens_n"], H["sens_n_champion"] = str(len(sens)), str(int((sens.idxmin(axis=1) == champ).sum()))
+    H["sens_last_origin"] = str(sens.index[-1])
+    H["sens_last_best"] = MODEL_LABEL[sens.iloc[-1].idxmin()]
+    H["sens_last_best_mase"], H["sens_last_champ_mase"] = f2(sens.iloc[-1].min()), f2(sens.iloc[-1][champ])
     H["post_asis_champ_mase"], H["post_mask_champ_mase"] = H[f"post_asis_{champ}_mase"], H[f"post_mask_{champ}_mase"]
     H["post_mask_champ_mape_total"], H["post_mask_champ_mape_markets"] = H[f"post_mask_{champ}_mape_total"], H[f"post_mask_{champ}_mape_markets"]
     yr = pd.read_csv(R / "accuracy_post_by_target_year.csv").set_index("model")
@@ -131,6 +145,7 @@ def build_headline() -> dict:
                                        [[MODEL_LABEL[m]] + [f1(v) for v in yr.loc[m]] for m in ORDER])
     H["post_first_year"], H["post_last_year"] = yr.columns[0], yr.columns[-1]
     H["snaive_first_year"], H["snaive_last_year"] = f1(yr.loc["snaive"].iloc[0]), f1(yr.loc["snaive"].iloc[-1])
+    H["level_last_year"] = f1(yr.loc["level_seasonal"].iloc[-1])
     H["champ_first_year"], H["champ_last_year"] = f1(yr.loc[champ].iloc[0]), f1(yr.loc[champ].iloc[-1])
     show = ["snaive", "sarima", "level_seasonal", champ]
     H["table_cov_pre"] = coverage_md(cov, "mask", "pre", show)
@@ -169,7 +184,7 @@ def build_headline() -> dict:
     sm = pd.read_csv(R / "segmentation_markets.csv").set_index("market")
     big = sm.sort_values("arrivals_2019", ascending=False).head(8)
     H["table_recovery_top"] = md_table(
-        ["market", "2019 arrivals", "latest 12 months", "vs 2019", "first month at 90% of 2019"],
+        ["market", "2019 arrivals", "latest 12 months", "vs 2019", "first 3 months at 90% of 2019 (last month)"],
         [[m, n0(r.arrivals_2019), n0(r.arrivals_last12), f1(r.recovery_pct) + "%",
           r.first_month_at_90pct if isinstance(r.first_month_at_90pct, str) else "not yet"]
          for m, r in big.iterrows()])
@@ -235,6 +250,7 @@ def build_headline() -> dict:
     H["mon_tail_break"] = f1(mon["data_tail_break_month"])
     H["mon_tail_alarm"] = f"{mon['tail_alarm_pct']:.0f}"
     H["mon_data_recovery_alarms"] = ", ".join(mon["data_drift_recovery_alarms"])
+    H["mon_data_recovery_alarms_mask"] = ", ".join(mon["data_drift_recovery_alarms_mask_policy"])
     H["mon_psi_alarms_before"] = str(psi["alarms_before_break"])
     H["mon_psi_first"] = str(psi["first_alarm_from_break"])
     H["mon_psi_median_before"] = f2(mon["psi_median_before_break"])

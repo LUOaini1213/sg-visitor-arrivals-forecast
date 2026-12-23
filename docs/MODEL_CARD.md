@@ -57,7 +57,9 @@ pre-COVID 83.1% / 96.1%; post-reopening
 
 ## Known limitations
 
-- Not shown to be better than the fallback; selected on the window it is reported on.
+- Not shown to be better than the fallback; selected on the window it is reported on. It has the
+  lowest MASE in 1 of 5 scoring start dates; from 2025-03 the lowest is
+  seasonal naive (1.08 against 1.16).
 - Intervals under-cover after reopening.
 - Trees cannot extrapolate: inputs outside the training range are predicted as if at its edge.
   The data-drift check exists for this reason.

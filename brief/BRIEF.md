@@ -24,7 +24,8 @@ with the Singapore Tourism Board. Every number is generated from `results/`
   (61.4% for 2023 targets, 78.7% for 2026).
   Treat the range as a floor on the uncertainty.
 - The machine-learning model is **not clearly better** than a simple rule (recent level times
-  the usual seasonal pattern). The difference between them is within noise. The simple rule is
+  the usual seasonal pattern). The difference between them is within noise, and on forecasts
+  made since 2025-03 the lowest error belongs to another model (seasonal naive). The simple rule is
   easier to explain and would be a defensible choice.
 - A forecast like this cannot foresee a border closure, a new air route or a visa change. The
   monitor would have flagged the 2020 break on the first affected month of data
@@ -37,7 +38,7 @@ with the Singapore Tourism Board. Every number is generated from `results/`
   38.0% of visitor days in those months.
 - Markets that lean towards the quiet months, relative to the rest of their year:
   Japan (1.21), United Kingdom (1.21), Thailand (1.14). Markets that lean away: Indonesia (0.92), China (0.93), Vietnam (0.93).
-- Visitor days by market have not been published since 2015. The recent picture in the
+- I found no public table of visitor days by market after 2015. The recent picture in the
   technical report is an estimate that overstates total visitor days by a factor of about
   1.07; it supports "which markets", not "how many nights".
 

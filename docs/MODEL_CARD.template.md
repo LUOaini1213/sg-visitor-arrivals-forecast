@@ -57,7 +57,9 @@ pre-COVID {{cov_pre_champ_roll_80}}% / {{cov_pre_champ_roll_95}}%; post-reopenin
 
 ## Known limitations
 
-- Not shown to be better than the fallback; selected on the window it is reported on.
+- Not shown to be better than the fallback; selected on the window it is reported on. It has the
+  lowest MASE in {{sens_n_champion}} of {{sens_n}} scoring start dates; from {{sens_last_origin}} the lowest is
+  {{sens_last_best}} ({{sens_last_best_mase}} against {{sens_last_champ_mase}}).
 - Intervals under-cover after reopening.
 - Trees cannot extrapolate: inputs outside the training range are predicted as if at its edge.
   The data-drift check exists for this reason.

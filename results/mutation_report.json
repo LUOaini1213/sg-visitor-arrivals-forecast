@@ -1,7 +1,7 @@
 {
  "total": 8,
  "caught": 8,
- "n_tests_baseline": 60,
+ "n_tests_baseline": 63,
  "mutants": [
   {
    "id": "leak_feature_next_month",
@@ -10,7 +10,7 @@
    "leak": true,
    "killed": true,
    "first_failure": "FAILED tests/test_leakage.py::test_feature_rows_do_not_change_when_the_future_changes",
-   "seconds": 7.3,
+   "seconds": 20.4,
    "restored": true
   },
   {
@@ -20,7 +20,7 @@
    "leak": true,
    "killed": true,
    "first_failure": "FAILED tests/test_leakage.py::test_forecasts_at_an_origin_do_not_change_when_the_future_changes[asis]",
-   "seconds": 13.4,
+   "seconds": 44.5,
    "restored": true
   },
   {
@@ -30,7 +30,7 @@
    "leak": true,
    "killed": true,
    "first_failure": "FAILED tests/test_leakage.py::test_interval_radius_uses_only_errors_published_at_the_origin",
-   "seconds": 22.7,
+   "seconds": 86.6,
    "restored": true
   },
   {
@@ -40,7 +40,7 @@
    "leak": false,
    "killed": true,
    "first_failure": "FAILED tests/test_models.py::test_apply_mask_blanks_exactly_the_covid_months",
-   "seconds": 4.2,
+   "seconds": 9.8,
    "restored": true
   },
   {
@@ -50,7 +50,7 @@
    "leak": false,
    "killed": true,
    "first_failure": "FAILED tests/test_metrics.py::test_conformal_quantile_hand - assert 0.4 == 0.5",
-   "seconds": 4.5,
+   "seconds": 9.5,
    "restored": true
   },
   {
@@ -60,7 +60,7 @@
    "leak": false,
    "killed": true,
    "first_failure": "FAILED tests/test_metrics.py::test_mase_hand - assert 2.0 == 2.5 \u00b1 2.5e-06",
-   "seconds": 4.9,
+   "seconds": 7.5,
    "restored": true
   },
   {
@@ -70,7 +70,7 @@
    "leak": false,
    "killed": true,
    "first_failure": "FAILED tests/test_evaluation_monitor.py::test_performance_threshold_hand - as...",
-   "seconds": 25.8,
+   "seconds": 113.6,
    "restored": true
   },
   {
@@ -80,7 +80,7 @@
    "leak": false,
    "killed": true,
    "first_failure": "FAILED tests/test_evaluation_monitor.py::test_windows_exclude_forecasts_into_and_out_of_covid",
-   "seconds": 25.5,
+   "seconds": 90.7,
    "restored": true
   }
  ],

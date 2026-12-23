@@ -1,7 +1,7 @@
 """Reproduce results/ and regenerate README.md, docs/MODEL_CARD.md, brief/BRIEF.md.
 
     python run_all.py                  # everything except the backtest if its output exists
-    python run_all.py --backtest       # also re-run the rolling-origin backtest (~7 min, 8 cores)
+    python run_all.py --backtest       # also re-run the rolling-origin backtest (slow)
     python run_all.py --readme-only    # only re-render the documents from results/
 
 Raw data comes from data/raw (committed snapshot). `python scripts/fetch_data.py --force` takes

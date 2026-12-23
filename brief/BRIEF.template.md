@@ -24,7 +24,8 @@ with the Singapore Tourism Board. Every number is generated from `results/`
   ({{cov80_first_year}}% for {{post_first_year}} targets, {{cov80_last_year}}% for {{post_last_year}}).
   Treat the range as a floor on the uncertainty.
 - The machine-learning model is **not clearly better** than a simple rule (recent level times
-  the usual seasonal pattern). The difference between them is within noise. The simple rule is
+  the usual seasonal pattern). The difference between them is within noise, and on forecasts
+  made since {{sens_last_origin}} the lowest error belongs to another model ({{sens_last_best}}). The simple rule is
   easier to explain and would be a defensible choice.
 - A forecast like this cannot foresee a border closure, a new air route or a visa change. The
   monitor would have flagged the 2020 break on the first affected month of data
@@ -37,7 +38,7 @@ with the Singapore Tourism Board. Every number is generated from `results/`
   {{low_top3_share}}% of visitor days in those months.
 - Markets that lean towards the quiet months, relative to the rest of their year:
   {{low_over_markets}}. Markets that lean away: {{low_under_markets}}.
-- Visitor days by market have not been published since 2015. The recent picture in the
+- I found no public table of visitor days by market after 2015. The recent picture in the
   technical report is an estimate that overstates total visitor days by a factor of about
   {{est_ratio_mean}}; it supports "which markets", not "how many nights".
 

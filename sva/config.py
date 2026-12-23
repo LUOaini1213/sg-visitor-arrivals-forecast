@@ -43,6 +43,7 @@ FIRST_ORIGIN = "2012-12"            # burn-in origins (interval calibration only
 PRE_EVAL_START = "2014-12"          # pre-COVID evaluation: origins PRE_EVAL_START..2019-12,
 PRE_LAST_TARGET = "2020-01"         #   targets up to PRE_LAST_TARGET
 POST_EVAL_START = "2023-03"         # post-reopening evaluation: origins from 12 months after reopening
+SENSITIVITY_ORIGINS = ["2023-03", "2023-09", "2024-03", "2024-09", "2025-03"]  # model choice re-checked
 INTERVAL_LEVELS = [0.80, 0.95]
 MIN_CALIB = 24                      # minimum past residuals before an interval is issued
 ROLLING_CALIB = 24                  # "rolling" calibration uses the most recent N residuals

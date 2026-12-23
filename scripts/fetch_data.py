@@ -35,26 +35,29 @@ def _get(url: str, tries: int = 8) -> bytes:
     raise RuntimeError(f"failed: {url}: {last!r}")
 
 
-def fetch_one(key: str, ds_id: str, force: bool) -> dict:
+def download_one(key: str, ds_id: str) -> tuple[bytes, dict, str]:
+    """(csv bytes, metadata, UTC time). Nothing is written here: main() only touches data/raw
+    after every download has succeeded, so a failed run leaves the committed snapshot intact."""
+    meta = json.loads(_get(config.API_META.format(id=ds_id)))["data"]
+    meta.pop("columnMetadata", None)  # keep the committed metadata small
+    url = None
+    for i in range(10):
+        d = json.loads(_get(config.API_POLL.format(id=ds_id))).get("data") or {}
+        url = d.get("url")
+        if url:
+            break
+        time.sleep(5 + 3 * i)
+    if not url:
+        raise RuntimeError(f"no download url for {key}")
+    raw = _get(url)
+    if raw.lstrip()[:1] in (b"", b"<", b"{") or b"," not in raw.split(b"\n", 1)[0]:
+        raise RuntimeError(f"{key}: the download is not a CSV table")
+    return raw, meta, dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def record(key: str, ds_id: str, fetched_at: str | None) -> dict:
     csv_p = config.RAW / f"{key}.csv"
     meta_p = config.RAW / f"{key}.meta.json"
-    fetched_at = None
-    if force or not csv_p.exists():
-        meta = json.loads(_get(config.API_META.format(id=ds_id)))["data"]
-        meta.pop("columnMetadata", None)  # keep the committed metadata small
-        url = None
-        for i in range(10):
-            d = json.loads(_get(config.API_POLL.format(id=ds_id))).get("data") or {}
-            url = d.get("url")
-            if url:
-                break
-            time.sleep(5 + 3 * i)
-        if not url:
-            raise RuntimeError(f"no download url for {key}")
-        csv_p.write_bytes(_get(url))
-        meta_p.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-        fetched_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        time.sleep(3)
     meta = json.loads(meta_p.read_text(encoding="utf-8"))
     raw = csv_p.read_bytes()
     return {
@@ -76,9 +79,17 @@ def main() -> None:
     config.RAW.mkdir(parents=True, exist_ok=True)
     prov_p = config.RAW / "provenance.json"
     old = {d["key"]: d for d in json.loads(prov_p.read_text())["files"]} if prov_p.exists() else {}
+    new = {}
+    for key, ds_id in config.DATASETS.items():
+        if a.force or not (config.RAW / f"{key}.csv").exists():
+            new[key] = download_one(key, ds_id)
+            time.sleep(3)
+    for key, (raw, meta, _) in new.items():
+        (config.RAW / f"{key}.csv").write_bytes(raw)
+        (config.RAW / f"{key}.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     out = []
     for key, ds_id in config.DATASETS.items():
-        rec = fetch_one(key, ds_id, a.force)
+        rec = record(key, ds_id, new[key][2] if key in new else None)
         if rec["fetched_at_utc"] is None:
             rec["fetched_at_utc"] = old.get(key, {}).get("fetched_at_utc")
         out.append(rec)
