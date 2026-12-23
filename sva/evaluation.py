@@ -60,6 +60,17 @@ def overall(acc: pd.DataFrame) -> pd.DataFrame:
     return acc.groupby("model")[["mape_total", "mape_markets", "mase_all"]].mean().reset_index()
 
 
+def selection_sensitivity(ev: pd.DataFrame, scales: pd.Series, first_origins=None) -> pd.DataFrame:
+    """MASE per model (rows: first scored origin) when the scoring window starts later. `ev` holds
+    the post-reopening forecasts; shows whether the selected model depends on where it starts."""
+    first_origins = config.SENSITIVITY_ORIGINS if first_origins is None else first_origins
+    rows = {}
+    for o in first_origins:
+        e = ev[ev["origin"] >= ts(o)]
+        rows[o] = overall(accuracy_table(e, scales)).set_index("model")["mase_all"]
+    return pd.DataFrame(rows).T.rename_axis("first_origin")
+
+
 def win_rate(ev: pd.DataFrame, model: str, ref: str = "snaive") -> float:
     """Share (%) of (series, origin, h) cells where `model` has a smaller absolute error."""
     key = ["series", "origin", "h"]
@@ -72,10 +83,13 @@ def win_rate(ev: pd.DataFrame, model: str, ref: str = "snaive") -> float:
 
 
 def paired_block_bootstrap(ev: pd.DataFrame, model_a: str, model_b: str, block: int = 12,
-                           n_boot: int = 2000, seed: int = config.SEED) -> dict:
+                           n_boot: int = 2000, seed: int = config.SEED,
+                           scales: pd.Series | None = None) -> dict:
     """Mean APE difference (a - b, percentage points) per origin, averaged over series and
-    horizons, with a moving-block bootstrap over origins (errors of nearby origins overlap)."""
-    ev = ev.assign(ape=(ev["forecast"] - ev["actual"]).abs() / ev["actual"] * 100.0)
+    horizons, with a moving-block bootstrap over origins (errors of nearby origins overlap).
+    With `scales` the difference is in scaled absolute error (the MASE numerator / denominator)."""
+    denom = ev["actual"] / 100.0 if scales is None else ev["series"].map(scales)
+    ev = ev.assign(ape=(ev["forecast"] - ev["actual"]).abs() / denom)
     per = ev[ev["model"].isin([model_a, model_b])].groupby(["model", "origin"])["ape"].mean().unstack(0)
     d = (per[model_a] - per[model_b]).dropna().sort_index().values
     n = len(d)
@@ -84,7 +98,8 @@ def paired_block_bootstrap(ev: pd.DataFrame, model_a: str, model_b: str, block: 
     starts = rng.integers(0, max(n - block + 1, 1), size=(n_boot, nb))
     means = np.array([np.concatenate([d[s:s + block] for s in row])[:n].mean() for row in starts])
     lo, hi = np.quantile(means, [0.025, 0.975])
-    return {"model_a": model_a, "model_b": model_b, "mean_diff_pp": float(d.mean()),
+    return {"model_a": model_a, "model_b": model_b,
+            "mean_diff_pp" if scales is None else "mean_diff_mase": float(d.mean()),
             "ci95_lo": float(lo), "ci95_hi": float(hi), "n_origins": int(n), "block": block}
 
 

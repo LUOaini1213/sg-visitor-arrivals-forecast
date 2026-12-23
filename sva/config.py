@@ -25,7 +25,7 @@ DATASETS = {
     "changi_air_traffic": "d_98e2567a033e812081b78aabe250fc13",
     "exchange_rates_monthly_avg": "d_b2b7ffe00aaec3936ed379369fdf531b",
     "sg_public_holidays": "d_8ef23381f9417e4d4254ee8b4dcdb176",
-    # STB table on data.gov.sg, 2013-2015 only: the one public table with visitor days by market
+    # STB table on data.gov.sg, 2013-2015 only: the only table found with visitor days by market
     "stb_visitor_days_by_market_2013_2015": "d_476b58e529d631639e4f055fe444de55",
 }
 
@@ -43,6 +43,7 @@ FIRST_ORIGIN = "2012-12"            # burn-in origins (interval calibration only
 PRE_EVAL_START = "2014-12"          # pre-COVID evaluation: origins PRE_EVAL_START..2019-12,
 PRE_LAST_TARGET = "2020-01"         #   targets up to PRE_LAST_TARGET
 POST_EVAL_START = "2023-03"         # post-reopening evaluation: origins from 12 months after reopening
+SENSITIVITY_ORIGINS = ["2023-03", "2023-09", "2024-03", "2024-09", "2025-03"]  # model choice re-checked
 INTERVAL_LEVELS = [0.80, 0.95]
 MIN_CALIB = 24                      # minimum past residuals before an interval is issued
 ROLLING_CALIB = 24                  # "rolling" calibration uses the most recent N residuals

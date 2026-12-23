@@ -5,11 +5,28 @@ largest source markets), a source-market segmentation, and the operational piece
 forecast: retrain/score CLI, model card, drift monitor with a backtest, and a stakeholder brief.
 All on public data (2008-01 to 2026-09).
 
+**Found.** (MASE is the mean absolute error divided by that of a same-month-last-year forecast before
+2014-12; lower is better.)
+
+- LightGBM is not shown to beat simple baselines. Before COVID: MASE 0.93 against
+  0.92 for SARIMA(0,1,1)(0,1,1)12. After reopening: 1.22 against
+  1.27 for a recent level times a seasonal index (difference averaged by origin
+  -0.029, 95% interval -0.089 to +0.056).
+- The post-reopening choice of LightGBM depends on where scoring starts: it is lowest in
+  1 of 5 start dates tried. From 2025-03 on the best is seasonal naive
+  (1.08 against 1.16).
+- Treating 2020-02 to 2022-03 as missing cuts the LightGBM MASE from 14.56 to
+  1.22.
+
+**Main limits.** The 80% intervals held 72.5% of the time after reopening (too narrow);
+42 post-reopening origins; revised data, so the publication lag is ignored.
+
 > **What this is.** A personal project on public data, built in November 2026 with AI assistance
 > (code and text were drafted with an AI coding assistant and checked by running them). It is
 > **not affiliated with, endorsed by, or built for the Singapore Tourism Board**, and it uses no
-> internal or non-public data. Every result number in this README is written by `run_all.py`
-> from the files in `results/`; `tests/test_readme_numbers.py` re-derives them.
+> internal or non-public data. The result numbers in this README are written by `run_all.py`
+> from the files in `results/`. `tests/test_readme_numbers.py` checks that the text matches those
+> files, and recomputes the accuracy tables and model comparison from the committed forecasts.
 >
 > **What is not claimed.** No production deployment, no cloud platform, no stakeholder ever
 > used this. The "operational" parts are a local CLI and a replayed backtest. Forecasts are
@@ -20,11 +37,13 @@ Documents: [stakeholder brief](brief/BRIEF.md) · [model card](docs/MODEL_CARD.m
 
 ## Reproduce
 
+Python 3.11 (the pinned numpy and pandas have no wheels for 3.12 and later).
+
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python run_all.py                 # evaluation, segmentation, monitor, artifacts, documents
-python run_all.py --backtest      # also re-run the rolling-origin backtest (about 7 minutes on 8 cores)
-python -m pytest                  # 60 tests
+python run_all.py --backtest      # also re-run the rolling-origin backtest (slow: every ETS and SARIMA fit)
+python -m pytest                  # 63 tests
 python scripts/mutation_test.py   # break the code on purpose, check the tests notice
 python scripts/fetch_data.py --force   # take a new data snapshot (public endpoints, no key)
 ```
@@ -55,7 +74,7 @@ URL, last-updated time and SHA-256 per file ([DATA_SOURCES.md](DATA_SOURCES.md))
 - Arrivals by length of stay, total visitor days, hotel statistics, quarterly tourism receipts
   (context and the visitor-days question in section 5).
 - Exchange rates and Changi aircraft / passenger arrivals (covariates, only as known at the origin).
-- STB visitor days by market, 2013-2015 (the only public table with visitor days by market).
+- STB visitor days by market, 2013-2015 (the only table I found with visitor days by market).
 
 Things to know about the data: arrivals exclude Malaysian citizens arriving by land (STB
 definition); the length-of-stay table counts departures, so its totals differ from the
@@ -67,7 +86,8 @@ arrivals table; tourism receipts were re-based in 2016.
 
 - **Rolling origin.** For every origin month T from 2012-12 to 2026-08 each model is
   refitted on data dated T or earlier and forecasts T+1 to T+12. 317,952 forecasts in total,
-  0 failed fits.
+  0 fits that raised an error. ETS is fitted from a cold start at every origin;
+  SARIMA starts from the previous origin's parameters.
 - **Two evaluation windows.** Pre-COVID: origins from 2014-12, targets up to
   2020-01 (61 origins at h=1, 50 at h=12). Post-reopening: origins
   from 2023-03 (42 origins at h=1, 31 at h=12). Forecasts made into
@@ -95,7 +115,7 @@ MAPE in %, lower is better.
 | seasonal naive | 5.3 | 5.3 | 5.4 | 5.5 | 8.7 | 8.7 | 8.7 | 8.8 | 1.07 |
 | seasonal naive x recent YoY | 3.2 | 4.1 | 5.1 | 6.1 | 7.4 | 8.4 | 9.5 | 11.0 | 1.09 |
 | recent level x seasonal index | 3.2 | 3.8 | 4.8 | 6.1 | 6.6 | 7.6 | 8.4 | 8.7 | 0.99 |
-| ETS (damped trend, seasonal) | 2.9 | 3.8 | 4.2 | 4.8 | 7.7 | 8.6 | 9.3 | 9.9 | 1.18 |
+| ETS (damped trend, seasonal) | 2.9 | 3.7 | 4.4 | 5.1 | 6.6 | 7.8 | 8.8 | 8.9 | 1.02 |
 | SARIMA(0,1,1)(0,1,1)12 | 2.7 | 3.4 | 4.2 | 4.4 | 6.3 | 7.2 | 8.3 | 8.8 | 0.92 |
 | LightGBM, lags only | 3.4 | 3.5 | 3.5 | 3.6 | 6.8 | 7.6 | 8.4 | 9.1 | 0.93 |
 | LightGBM + holidays | 3.2 | 3.7 | 4.0 | 3.8 | 6.7 | 7.6 | 8.5 | 8.8 | 0.94 |
@@ -105,7 +125,8 @@ The best baseline (SARIMA(0,1,1)(0,1,1)12, MASE 0.92) and the best LightGBM
 variant (LightGBM, lags only, MASE 0.93) are level on MASE. On absolute percentage
 error averaged over series and horizons, LightGBM minus the baseline is +0.22
 percentage points (95% moving-block bootstrap over origins: +0.05 to +0.47;
-the interval excludes zero). **On stable data the machine-learning model did not beat a two-parameter
+the interval excludes zero); on MASE it is +0.005 (-0.014 to +0.033;
+the interval includes zero). **On stable data the machine-learning model did not beat a two-parameter
 SARIMA.** LightGBM is better on `Total` at long horizons and no better on individual markets.
 Holiday and FX/air covariates changed little on average.
 
@@ -118,7 +139,7 @@ With the series used as published (`asis`):
 | seasonal naive | 17.0 | 14.5 | 11.7 | 8.3 | 19.4 | 16.8 | 14.4 | 11.9 | 1.58 |
 | seasonal naive x recent YoY | 19.0 | 32.4 | 49.2 | 69.9 | 28.1 | 50.4 | 78.2 | 124.2 | 8.20 |
 | recent level x seasonal index | 31.3 | 47.6 | 65.9 | 18.0 | 38.8 | 60.8 | 83.0 | 25.6 | 6.44 |
-| ETS (damped trend, seasonal) | 9.2 | 14.4 | 20.2 | 8.2 | 22.9 | 28.1 | 31.0 | 21.4 | 3.52 |
+| ETS (damped trend, seasonal) | 9.2 | 14.5 | 20.2 | 8.3 | 14.2 | 20.9 | 25.2 | 12.3 | 2.36 |
 | SARIMA(0,1,1)(0,1,1)12 | 9.8 | 15.2 | 21.1 | 8.5 | 15.5 | 22.7 | 28.5 | 14.3 | 2.70 |
 | LightGBM, lags only | 81.1 | 82.1 | 185.1 | 365.5 | 91.5 | 105.7 | 203.7 | 420.8 | 27.66 |
 | LightGBM + holidays | 71.7 | 78.4 | 198.4 | 319.0 | 81.6 | 102.1 | 216.9 | 330.4 | 25.49 |
@@ -131,7 +152,7 @@ With the COVID months masked (`mask`):
 | seasonal naive | 17.0 | 14.5 | 11.7 | 8.3 | 19.4 | 16.8 | 14.4 | 11.9 | 1.58 |
 | seasonal naive x recent YoY | 19.0 | 32.4 | 49.2 | 69.9 | 28.1 | 50.4 | 78.2 | 124.2 | 8.20 |
 | recent level x seasonal index | 7.1 | 7.7 | 7.6 | 9.3 | 10.3 | 11.3 | 11.5 | 12.3 | 1.27 |
-| ETS (damped trend, seasonal) | 7.4 | 12.8 | 15.9 | 28.3 | 11.4 | 15.9 | 19.8 | 29.5 | 2.09 |
+| ETS (damped trend, seasonal) | 7.2 | 12.6 | 15.5 | 27.6 | 11.4 | 15.7 | 19.5 | 27.7 | 2.04 |
 | SARIMA(0,1,1)(0,1,1)12 | 7.9 | 11.3 | 17.6 | 20.9 | 11.0 | 14.9 | 16.9 | 16.7 | 1.83 |
 | LightGBM, lags only | 5.7 | 6.4 | 6.9 | 7.7 | 9.9 | 11.3 | 11.9 | 14.5 | 1.27 |
 | LightGBM + holidays | 5.5 | 6.7 | 6.1 | 7.6 | 10.0 | 11.4 | 11.6 | 14.3 | 1.25 |
@@ -144,9 +165,11 @@ With the COVID months masked (`mask`):
 - **Best baseline vs best ML.** recent level x seasonal index (MASE 1.27)
   vs LightGBM + holidays + FX/air (MASE 1.22); difference in absolute percentage
   error +0.35 points (-0.16 to +1.16;
-  the interval includes zero). The two are not distinguishable on 42 origins.
-- **ETS and SARIMA did badly here** even with masking: their trend components extrapolate the
-  recovery ramp.
+  the interval includes zero), in MASE -0.029 (-0.089 to
+  +0.056; the interval includes zero). MASE favours LightGBM and percentage error the
+  baseline; the two are not distinguishable on 42 origins.
+- **ETS and SARIMA did badly here** even with masking. A likely reason, not tested, is that their
+  trend components extrapolate the recovery ramp.
 
 Mean MAPE over all series and horizons by target year (`mask`):
 
@@ -155,19 +178,31 @@ Mean MAPE over all series and horizons by target year (`mask`):
 | seasonal naive | 34.8 | 16.0 | 10.3 | 10.8 |
 | seasonal naive x recent YoY | 315.0 | 104.8 | 17.3 | 12.1 |
 | recent level x seasonal index | 12.7 | 13.2 | 10.3 | 10.1 |
-| ETS (damped trend, seasonal) | 23.3 | 26.4 | 17.4 | 16.0 |
+| ETS (damped trend, seasonal) | 23.2 | 25.8 | 16.7 | 15.3 |
 | SARIMA(0,1,1)(0,1,1)12 | 25.7 | 17.5 | 13.0 | 13.2 |
 | LightGBM, lags only | 14.7 | 12.5 | 10.9 | 11.6 |
 | LightGBM + holidays | 14.0 | 12.7 | 10.9 | 11.3 |
 | LightGBM + holidays + FX/air | 12.3 | 12.3 | 11.0 | 11.2 |
 
 Seasonal naive goes from 34.8% in 2023 to 10.8% in
-2026: once last year is a normal year again, the simplest model is competitive.
+2026, below the champion's 11.2%; the level-times-seasonal baseline is at
+10.1%. The champion's lead comes from the 2023 and 2024 targets.
 
-**Selected model.** By the pre-stated rule (lowest MASE on the post-reopening window under
+MASE when only origins from a later month are scored (`mask`):
+
+| origins from | seasonal naive | recent level x seasonal index | ETS (damped trend, seasonal) | SARIMA(0,1,1)(0,1,1)12 | LightGBM, lags only | LightGBM + holidays | LightGBM + holidays + FX/air | lowest MASE |
+|---|---|---|---|---|---|---|---|---|
+| 2023-03 | 1.58 | 1.27 | 2.04 | 1.83 | 1.27 | 1.25 | 1.22 | LightGBM + holidays + FX/air |
+| 2023-09 | 1.30 | 1.18 | 1.76 | 1.59 | 1.20 | 1.18 | 1.19 | LightGBM + holidays |
+| 2024-03 | 1.17 | 1.12 | 1.71 | 1.54 | 1.17 | 1.16 | 1.18 | recent level x seasonal index |
+| 2024-09 | 1.10 | 1.09 | 1.60 | 1.45 | 1.16 | 1.14 | 1.14 | recent level x seasonal index |
+| 2025-03 | 1.08 | 1.09 | 1.66 | 1.51 | 1.20 | 1.18 | 1.16 | seasonal naive |
+
+**Selected model.** By the rule in `sva/stages.py` (lowest MASE on the post-reopening window under
 `mask`) the champion is **LightGBM + holidays + FX/air**. The rule was applied to the same window the table
 reports, so the champion's numbers are optimistic, and the margin over the level-times-seasonal
-baseline is within noise. A team that values simplicity would be right to deploy the baseline.
+baseline is within noise. It is the lowest in 1 of the 5 start dates above, so the
+data do not support preferring it for forecasts made now; the baseline is the simpler choice.
 
 ![accuracy by horizon](results/fig_accuracy_by_horizon.png)
 
@@ -176,6 +211,7 @@ baseline is within noise. A team that values simplicity would be right to deploy
 Intervals are split-conformal on the log scale: for each model, series and horizon, the radius
 is a quantile of the absolute errors of earlier forecasts whose target month was already
 published at the origin (at least 24 of them). Coverage is counted on the forecasts themselves.
+The half-width shown is the upper side, exp(radius) - 1; the lower side is smaller.
 
 Pre-COVID window (9,600 forecasts with an interval):
 
@@ -272,7 +308,7 @@ clusters are a reading aid, not market types.
 Recovery, latest 12 months (2025-10 to 2026-09) against calendar 2019: total arrivals at
 87.3%, 9 of 29 markets above their 2019 level.
 
-| market | 2019 arrivals | latest 12 months | vs 2019 | first month at 90% of 2019 |
+| market | 2019 arrivals | latest 12 months | vs 2019 | first 3 months at 90% of 2019 (last month) |
 |---|---|---|---|---|
 | China | 3,627,120 | 3,219,207 | 88.8% | 2024-07 |
 | Indonesia | 3,110,626 | 2,259,296 | 72.6% | 2024-03 |
@@ -282,6 +318,10 @@ Recovery, latest 12 months (2025-10 to 2026-09) against calendar 2019: total arr
 | Japan | 884,308 | 668,442 | 75.6% | not yet |
 | Philippines | 829,325 | 684,052 | 82.5% | 2023-08 |
 | USA | 729,409 | 725,184 | 99.4% | 2023-07 |
+
+The last column is the first month in which the latest three months together reached 90% of the
+same three months of 2019. It need not last: Eid and Chinese New Year fall in different months
+each year, and Indonesia passed it once and is well below it over the latest 12 months.
 
 ### 5.2 Which markets carry visitor days in the low months?
 
@@ -310,7 +350,7 @@ Measured part: STB's 2013-2015 table of visitor days for 21 markets
 - **How far to trust the estimate.** The fixed-length-of-stay estimate overstates published
   total visitor days by a factor of 1.07 on average over 2024-10 to 2026-09 (monthly range
   1.01 to 1.14). Shares are less sensitive to that than levels, but the
-  recent columns are an estimate, and market-level visitor days after 2015 are not public.
+  recent columns are an estimate, and I found no public market-level table after 2015.
 
 The same two tables are produced by SQL (`sql/`, SQLite) and checked against pandas in
 `tests/test_sql.py`.
@@ -347,7 +387,9 @@ forecasts, with thresholds set from data before that month:
   points for ten bins and growth rates drift slowly. It is reported and not used.
 - The 25% threshold of the out-of-band rule was chosen after seeing this backtest,
   so its zero false alarms are in-sample.
-- Data-check alarms after the masked months: 2022-04, 2022-05, 2022-06, 2026-04 (the reopening ramp, and one later month).
+- Data-check alarms after the masked months: 2022-04, 2022-05, 2022-06, 2026-04. This replay uses inputs
+  built from the series as published. The artifact and `sva.cli monitor` mask the COVID months; on
+  those inputs the alarms are 2022-05, 2022-06, 2022-07, 2023-04, 2024-06, 2026-04.
 - Under the `asis` policy the performance alarm never clears (last alarm 2026-09).
   Under `mask`, with the pre-COVID threshold kept, 11 of 40 months from
   2023-06 still alarm: post-reopening errors are higher than 2013-2014 errors, and
@@ -374,11 +416,11 @@ nominal dollars. Year-on-year growth in visitor days and in hotel gross lettings
 
 ## 8. Tests
 
-`python -m pytest` runs 60 tests: hand-computed metric values, parsing, the holiday
+`python -m pytest` runs 63 tests: hand-computed metric values, parsing, the holiday
 table against MOM's published dates, leakage tests (changing every value after an origin must
 not change any feature row or any forecast made at that origin, for every model), interval
 and monitor behaviour on synthetic series, SQL against pandas, the CLI end to end, and the
-numbers in this README against `results/`.
+text of this README against `results/`, whose accuracy tables are recomputed from the forecasts.
 
 Mutation check (`scripts/mutation_test.py`, recorded in `results/mutation_report.json`):
 8 of 8 deliberate faults made at least one test fail, including a feature
@@ -405,7 +447,8 @@ checks that the documents re-render byte for byte from `results/`.
 - One snapshot of revised official statistics; real-time vintages are not available, so the
   backtest uses final figures and ignores the publication lag of about a month.
 - 42 post-reopening origins is a small sample; rankings there are provisional.
-- The champion was selected on the window it is reported on.
+- The champion was selected on the window it is reported on, and a later start changes the choice.
+- The monitor's 3-sd rule and the bootstrap's 12-month block were not varied in the results above.
 - Holiday dates before 2020 were typed in from calendars and are accurate to a day or so;
   only 2020-2027 are checked against an official table.
 - No price, flight-schedule, event or marketing data: the covariates are what is public.

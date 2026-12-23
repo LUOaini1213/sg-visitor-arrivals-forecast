@@ -45,7 +45,9 @@ def naive_forecasts(Y_raw: pd.DataFrame, Y_fit: pd.DataFrame, origins) -> list[d
 
 
 def stat_forecasts_one_series(s: str, y_fit: pd.Series, origins, which=STAT_MODELS) -> list[dict]:
-    """ETS and SARIMA for one series over all origins, warm-starting from the previous fit."""
+    """ETS and SARIMA for one series over all origins. SARIMA warm-starts from the previous fit.
+    ETS always starts cold: warm-started, it stayed at a boundary for years on some series (zero
+    iterations, log likelihood up to 60 below a cold start), which made this baseline look worse."""
     out = []
     start = {m: None for m in which}
     fn = {"ets": models.ets_log, "sarima": models.sarima_log}
@@ -53,7 +55,8 @@ def stat_forecasts_one_series(s: str, y_fit: pd.Series, origins, which=STAT_MODE
         logy = np.log1p(y_fit.loc[:T].values.astype(float))
         for m in which:
             try:
-                mean, se, start[m] = fn[m](logy, H, start[m])
+                mean, se, params = fn[m](logy, H, start[m])
+                start[m] = params if m == "sarima" else None
             except Exception:  # a failed fit is recorded as missing, never silently replaced
                 mean, se, start[m] = [np.nan] * len(H), None, None
             out += _rows(m, s, T, mean, se)

@@ -58,10 +58,13 @@ def stage_evaluate() -> dict:
     for key, e in (("pre", cells[("pre", "asis")]), ("post_mask", pm)):
         c = comp[key]
         c["bootstrap_ml_minus_baseline"] = E.paired_block_bootstrap(e, c["best_ml"], c["best_baseline"])
+        c["bootstrap_mase_ml_minus_baseline"] = E.paired_block_bootstrap(
+            e, c["best_ml"], c["best_baseline"], scales=scales)
         c["win_rate_vs_snaive_pct"] = {m: round(E.win_rate(e, m), 2)
                                        for m in BASELINES + ML if m != "snaive"}
         c["n_cells"] = int(len(e[e["model"] == "snaive"]))
     pipeline.write_json("comparisons.json", comp)
+    E.selection_sensitivity(pm, scales).round(4).to_csv(R / "selection_sensitivity.csv")
 
     cov = []
     for policy in ("asis", "mask"):
@@ -180,6 +183,10 @@ def stage_monitor(champion: str) -> None:
     d1 = features.build_design(Y, covars)
     d1 = d1[d1["h"] == 1]
     dd = monitor.data_drift_monitor(d1, ref_end)
+    # the deployed artifact and `sva.cli monitor` build the inputs with the COVID months masked;
+    # before the break the two replays are the same
+    dm = features.build_design(features.apply_mask(Y, True), covars)
+    dd_mask = monitor.data_drift_monitor(dm[dm["h"] == 1], ref_end).loc[E.ts(config.COVID_END):]
     out = perf.add_prefix("perf_").join(dd.add_prefix("data_"), how="left")
     out.index = out.index.strftime("%Y-%m")
     out.round(5).rename_axis("month").to_csv(R / "monitor_backtest.csv")
@@ -201,6 +208,7 @@ def stage_monitor(champion: str) -> None:
         "data_tail_max_before_break": round(float(dd.loc[: brk - pd.DateOffset(months=1), "tail_max"].max()), 2),
         "data_tail_break_month": round(float(dd.loc[brk, "tail_max"]), 2),
         "data_drift_recovery_alarms": [d.strftime("%Y-%m") for d in dd.loc[E.ts(config.COVID_END):][dd.loc[E.ts(config.COVID_END):, "alarm"]].index],
+        "data_drift_recovery_alarms_mask_policy": [d.strftime("%Y-%m") for d in dd_mask[dd_mask["alarm"]].index],
         "data_drift_alarms_from": {y: int(dd.loc[str(y), "alarm"].sum()) for y in sorted(set(dd.index.year)) if y >= 2020},
         "psi_fixed_reference": monitor.alarm_summary(dd["psi_alarm"], brk),
         "psi_median_before_break": round(float(dd.loc[: brk - pd.DateOffset(months=1), "psi_max"].median()), 4),

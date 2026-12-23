@@ -106,12 +106,13 @@ def main() -> None:
         results = []
         for m in MUTANTS:
             f = work / m["file"]
+            original = f.read_bytes()   # restored as bytes: a Windows checkout may have CRLF endings
             text = f.read_text(encoding="utf-8")
             if text.count(m["old"]) != 1:
                 raise SystemExit(f"{m['id']}: anchor not found exactly once in {m['file']}")
             f.write_text(text.replace(m["old"], m["new"]), encoding="utf-8", newline="")
             code, summary, secs = run(work)
-            f.write_text(text, encoding="utf-8", newline="")
+            f.write_bytes(original)
             restored = sha(f) == originals[m["file"]]
             killed = code != 0
             results.append(dict(id=m["id"], file=m["file"], what=m["what"], leak=m["leak"],
