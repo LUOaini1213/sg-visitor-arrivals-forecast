@@ -5,7 +5,9 @@ largest source markets), a source-market segmentation, and the operational piece
 forecast: retrain/score CLI, model card, drift monitor with a backtest, and a stakeholder brief.
 All on public data (2008-01 to 2026-09).
 
-**Found.**
+**Found.** (MASE is the mean absolute error divided by that of a same-month-last-year forecast before
+2014-12; lower is better.)
+
 - LightGBM is not shown to beat simple baselines. Before COVID: MASE 0.93 against
   0.92 for SARIMA(0,1,1)(0,1,1)12. After reopening: 1.22 against
   1.27 for a recent level times a seasonal index (difference averaged by origin

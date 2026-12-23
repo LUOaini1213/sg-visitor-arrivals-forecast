@@ -5,7 +5,9 @@ largest source markets), a source-market segmentation, and the operational piece
 forecast: retrain/score CLI, model card, drift monitor with a backtest, and a stakeholder brief.
 All on public data ({{first_month}} to {{last_month}}).
 
-**Found.**
+**Found.** (MASE is the mean absolute error divided by that of a same-month-last-year forecast before
+{{pre_eval_start}}; lower is better.)
+
 - LightGBM is not shown to beat simple baselines. Before COVID: MASE {{pre_best_ml_mase}} against
   {{pre_best_baseline_mase}} for {{pre_best_baseline}}. After reopening: {{post_mask_best_ml_mase}} against
   {{post_mask_best_baseline_mase}} for a recent level times a seasonal index (difference averaged by origin

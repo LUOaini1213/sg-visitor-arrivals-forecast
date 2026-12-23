@@ -25,7 +25,7 @@ DATASETS = {
     "changi_air_traffic": "d_98e2567a033e812081b78aabe250fc13",
     "exchange_rates_monthly_avg": "d_b2b7ffe00aaec3936ed379369fdf531b",
     "sg_public_holidays": "d_8ef23381f9417e4d4254ee8b4dcdb176",
-    # STB table on data.gov.sg, 2013-2015 only: the one public table with visitor days by market
+    # STB table on data.gov.sg, 2013-2015 only: the only table found with visitor days by market
     "stb_visitor_days_by_market_2013_2015": "d_476b58e529d631639e4f055fe444de55",
 }
 
